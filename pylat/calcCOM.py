@@ -146,9 +146,16 @@ class calcCOM:
         inline = inline.split()
         inline.remove("ITEM:")
         inline.remove("ATOMS")
-        xcol = inline.index("x")
-        ycol = inline.index("y")
-        zcol = inline.index("z")
+
+        # Accept both wrapped and unwrapped Cartesian coordinates
+        xname = "xu" if "xu" in inline else "x"
+        yname = "yu" if "yu" in inline else "y"
+        zname = "zu" if "zu" in inline else "z"
+
+        xcol = inline.index(xname)
+        ycol = inline.index(yname)
+        zcol = inline.index(zname)
+
         molcol = inline.index("mol")
         typecol = inline.index("type")
         trjfile.close()
