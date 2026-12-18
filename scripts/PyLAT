@@ -30,6 +30,7 @@ if __name__ == "__main__":
     import argparse as args
     import sys
     import json
+    import os
 
     from pylat.MSD import MSD
     from pylat.calcDiffusivity import calcdiffusivity
@@ -343,15 +344,9 @@ if __name__ == "__main__":
     cv = calcVisc()
     fv = fitVisc()
 
-    if arg.path[-1] != "/":
-        arg.path = arg.path + "/"
-
-    for i in range(0, len(arg.TRJ[0])):
-        arg.TRJ[0][i] = arg.path + arg.TRJ[0][i]
-
-    trjfilename = arg.TRJ[0]
-    datfilename = arg.path + arg.DAT[0]
-    logfilename = arg.path + arg.LOG[0]
+    trjfilename = [os.path.join(arg.path, f) if not os.path.isabs(f) else f for f in arg.TRJ[0]]
+    datfilename = arg.DAT[0] if os.path.isabs(arg.DAT[0]) else os.path.join(arg.path, arg.DAT[0])
+    logfilename = arg.LOG[0] if os.path.isabs(arg.LOG[0]) else os.path.join(arg.path, arg.LOG[0])
 
     if arg.verbose == 2:
         ver = True
@@ -590,8 +585,8 @@ if __name__ == "__main__":
 
     if arg.verbose >= 1:
         print("beginning file generation")
-    outputfile = open(arg.path + arg.output, "w")
-    json.dump(output, outputfile, indent=4, sort_keys=True)
-    outputfile.close()
+    output_path = arg.output if os.path.isabs(arg.output) else os.path.join(arg.path, arg.output)
+    with open(output_path, "w") as outputfile:
+        json.dump(output, outputfile, indent=4, sort_keys=True)
     if arg.verbose >= 1:
         print("file generated")
