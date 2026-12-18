@@ -57,7 +57,7 @@ def writefile(x, y, filename):
 
 
 def dic(data):
-    keylist = data.keys()
+    keylist = list(data.keys())
     for i in range(0, len(keylist)):
         print("{}\t{}".format(i, keylist[i]))
     select = int(input("Select number of next level or y variable: "))
